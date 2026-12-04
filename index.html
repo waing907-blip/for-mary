@@ -193,39 +193,127 @@ async function sendMsg(e){
 </style>
 
 <script>
+<!-- အရောင်စုံ အသည်းနှလုံး ပျံတက် + ထိလိုက်တဲ့နေရာကနေ အသည်း ၅ လုံး ပျံခွဲထွက်မယ့် Effect -->
+<div id="heart-fx-layer" style="position: fixed; inset: 0; width: 100vw; height: 100vh; overflow: hidden; pointer-events: none; z-index: 9999;"></div>
+
+<style>
+  /* ၁။ အောက်ခြေကနေ အပေါ်ကို ဖြည်းဖြည်းချင်း ပျံတက်သွားမယ့် အသည်းနှလုံး Animation */
+  @keyframes riseHeartSlow {
+    0% {
+      transform: translateY(105vh) translateX(0px) scale(0.75) rotate(-8deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.92;
+    }
+    50% {
+      transform: translateY(48vh) translateX(14px) scale(1) rotate(8deg);
+      opacity: 0.92;
+    }
+    85% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateY(-12vh) translateX(-10px) scale(1.08) rotate(-6deg);
+      opacity: 0;
+    }
+  }
+
+  .rising-color-heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    user-select: none;
+    animation: riseHeartSlow 6.5s linear forwards;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.12));
+  }
+
+  /* ၂။ ထိလိုက်တဲ့နေရာကနေ ပတ်ပတ်လည်ကို ပျံခွဲထွက်သွားမယ့် အသည်း ၅ လုံး Animation */
+  @keyframes burstHeartOut {
+    0% {
+      transform: translate(-50%, -50%) translate(0px, 0px) scale(0.5) rotate(0deg);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot));
+      opacity: 0;
+    }
+  }
+
+  .burst-heart-piece {
+    position: fixed;
+    left: var(--x);
+    top: var(--y);
+    pointer-events: none;
+    user-select: none;
+    animation: burstHeartOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+  }
+</style>
+
+<script>
   (function () {
-    const percentEl = document.getElementById("global-love-percent");
-    const layerEl = document.getElementById("global-love-stream");
-    if (!percentEl || !layerEl) return;
+    const layer = document.getElementById("heart-fx-layer");
+    if (!layer) return;
 
-    let pct = 9;
-    const phrases = [
-      "I love you 🎀💗",
-      "သဲလေးကို အရမ်းချစ်တယ် ✨💞",
-      "Forever with you 🎀💖",
-      "I love you so much ✨💗"
-    ];
-    const emojis = ["🎀", "💗", "✨", "💖", "💞", "🌸"];
+    const heartColors = ["❤️", "🩷", "🧡", "💛", "💚", "🩵", "💙", "💜", "💖", "💗"];
 
-    // ဝင်လိုက်တာနဲ့ percentage ဆက်တိုက်တက်မယ်
-    setInterval(() => {
-      pct = pct >= 100 ? 9 : pct + 1;
-      percentEl.textContent = `I love you — ${pct}%`;
-    }, 650);
+    // ၁။ အောက်ကနေ အပေါ်ကို ဖြည်းဖြည်းချင်း အသည်းနှလုံး အရောင်စုံ ပျံတက်စေရန်
+    function spawnRisingHeart() {
+      const heart = document.createElement("div");
+      heart.className = "rising-color-heart";
+      heart.textContent = heartColors[Math.floor(Math.random() * heartColors.length)];
+      heart.style.left = `${5 + Math.random() * 90}%`;
+      heart.style.fontSize = `${16 + Math.random() * 14}px`;
+      const duration = 5.8 + Math.random() * 2.5;
+      heart.style.animationDuration = `${duration}s`;
 
-    // ဖဲပြား၊ အသည်းပုံ၊ sparkle emoji တွေ အပေါ်ကို ဆက်တိုက်စီးဆင်းမယ်
-    setInterval(() => {
-      const item = document.createElement("div");
-      item.className = "global-floating-item";
-      const text = phrases[Math.floor(Math.random() * phrases.length)];
-      const extraEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-      item.textContent = `${extraEmoji} ${text} ${extraEmoji}`;
-      item.style.left = `${8 + Math.random() * 72}%`;
-      layerEl.appendChild(item);
+      layer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000 + 200);
+    }
 
-      setTimeout(() => item.remove(), 5100);
-    }, 900);
+    // ဝင်လိုက်တာနဲ့ အသည်းအချို့ ချက်ချင်းစတက်အောင် အစပိုင်းမှာ အနည်းငယ် ထည့်ပေးထားမယ်
+    for (let i = 0; i < 5; i++) {
+      setTimeout(spawnRisingHeart, i * 450);
+    }
+    setInterval(spawnRisingHeart, 1100);
+
+    // ၂။ ဘယ် Screen ကိုပဲ ထိထိ (Click / Touch) အဲ့ဒီနေရာကနေ အသည်း ၅ လုံး ပတ်ပတ်လည် ပျံခွဲထွက်စေရန်
+    function spawnFiveHeartsBurst(clientX, clientY) {
+      const total = 5;
+      const distance = 68; // ပတ်ပတ်လည် ပျံထွက်မယ့် အကွာအဝေး (px)
+
+      for (let i = 0; i < total; i++) {
+        // 360 ဒီဂရီကို ၅ နေရာ ညီညီမျှမျှ ခွဲထွက်စေမယ်
+        const angle = (Math.PI * 2 / total) * i - Math.PI / 2;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const rot = `${Math.floor(Math.random() * 60 - 30)}deg`;
+
+        const piece = document.createElement("div");
+        piece.className = "burst-heart-piece";
+        piece.textContent = heartColors[Math.floor(Math.random() * heartColors.length)];
+        piece.style.setProperty("--x", `${clientX}px`);
+        piece.style.setProperty("--y", `${clientY}px`);
+        piece.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+        piece.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+        piece.style.setProperty("--rot", rot);
+        piece.style.fontSize = "20px";
+
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 900);
+      }
+    }
+
+    // Pointer Event နဲ့ ဖမ်းထားလို့ ဖုန်းနဲ့ ထိတာရော Mouse နဲ့ နှိပ်တာရော နှစ်မျိုးလုံး အလုပ်လုပ်ပါမယ်
+    document.addEventListener("pointerdown", (e) => {
+      spawnFiveHeartsBurst(e.clientX, e.clientY);
+    }, { passive: true });
   })();
+</script>
 </script>
 </body>
 </html>
