@@ -157,5 +157,135 @@ async function sendMsg(e){
   finally{btnSend.disabled=false;btnSend.textContent='ကို့ဆီ ပို့မယ် 💌';}
 }
 </script>
+<!-- ၁။ စာသားတွေရဲ့ နောက်ကွယ်မှာ အသည်းအများကြီး အပေါ်ဆုံးထိ ပျံတက်မယ့် Background Layer -->
+<div id="heart-bg-layer" style="position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; pointer-events: none; z-index: 0;"></div>
+
+<!-- ၂။ ထိလိုက်တဲ့နေရာကနေ အသည်း ၅ လုံး ပျံခွဲထွက်မယ့် Foreground Layer -->
+<div id="heart-burst-layer" style="position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; pointer-events: none; z-index: 9999;"></div>
+
+<style>
+  /* စာသား/ကတ်တွေက အသည်းပုံတွေရဲ့ အပေါ်မှာ ရှိနေစေရန် */
+  body > *:not(#heart-bg-layer):not(#heart-burst-layer) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* အောက်ခြေကနေ အပေါ်ဆုံး Screen အထိ အပြည့်တက်သွားမယ့် Animation */
+  @keyframes riseHeartToTop {
+    0% {
+      transform: translate3d(0px, 0px, 0) scale(0.8) rotate(-10deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.85;
+    }
+    50% {
+      transform: translate3d(16px, -62vh, 0) scale(1) rotate(10deg);
+      opacity: 0.85;
+    }
+    90% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate3d(-12px, -125vh, 0) scale(1.08) rotate(-8deg);
+      opacity: 0;
+    }
+  }
+
+  .rising-color-heart {
+    position: fixed;
+    top: 102dvh;
+    left: 0;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: riseHeartToTop 6.5s linear forwards;
+  }
+
+  /* ထိလိုက်တဲ့နေရာကနေ ပတ်ပတ်လည်ကို ပျံခွဲထွက်သွားမယ့် အသည်း ၅ လုံး Animation */
+  @keyframes burstHeartOut {
+    0% {
+      transform: translate(-50%, -50%) translate(0px, 0px) scale(0.5) rotate(0deg);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot));
+      opacity: 0;
+    }
+  }
+
+  .burst-heart-piece {
+    position: fixed;
+    left: var(--x);
+    top: var(--y);
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: burstHeartOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+  }
+</style>
+
+<script>
+  (function () {
+    const bgLayer = document.getElementById("heart-bg-layer");
+    const burstLayer = document.getElementById("heart-burst-layer");
+    if (!bgLayer || !burstLayer) return;
+
+    const heartColors = ["❤️", "🩷", "🧡", "💛", "💚", "🩵", "💙", "💜", "💖", "💗"];
+
+    function spawnRisingHeart() {
+      const heart = document.createElement("div");
+      heart.className = "rising-color-heart";
+      heart.textContent = heartColors[Math.floor(Math.random() * heartColors.length)];
+      heart.style.left = `${2 + Math.random() * 94}%`;
+      heart.style.fontSize = `${15 + Math.random() * 15}px`;
+
+      const duration = 6 + Math.random() * 3;
+      heart.style.animationDuration = `${duration}s`;
+
+      bgLayer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000 + 300);
+    }
+
+    // ဝင်လိုက်တာနဲ့ အသည်းတွေ အဆက်မပြတ် တက်လာစေရန်
+    for (let i = 0; i < 12; i++) {
+      setTimeout(spawnRisingHeart, i * 180);
+    }
+    setInterval(spawnRisingHeart, 250);
+
+    function spawnFiveHeartsBurst(clientX, clientY) {
+      const total = 5;
+      const distance = 68;
+
+      for (let i = 0; i < total; i++) {
+        const angle = (Math.PI * 2 / total) * i - Math.PI / 2;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const rot = `${Math.floor(Math.random() * 60 - 30)}deg`;
+
+        const piece = document.createElement("div");
+        piece.className = "burst-heart-piece";
+        piece.textContent = heartColors[Math.floor(Math.random() * heartColors.length)];
+        piece.style.setProperty("--x", `${clientX}px`);
+        piece.style.setProperty("--y", `${clientY}px`);
+        piece.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+        piece.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+        piece.style.setProperty("--rot", rot);
+        piece.style.fontSize = "20px";
+
+        burstLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 900);
+      }
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      spawnFiveHeartsBurst(e.clientX, e.clientY);
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>
