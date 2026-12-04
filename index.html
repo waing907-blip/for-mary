@@ -193,11 +193,11 @@ async function sendMsg(e){
 </style>
 
 <script>
-<!-- အရောင်စုံ အသည်းနှလုံး ပျံတက် + ထိလိုက်တဲ့နေရာကနေ အသည်း ၅ လုံး ပျံခွဲထွက်မယ့် Effect -->
+<!-- ၁။ အသည်းနှလုံး Animation Layer (HTML) -->
 <div id="heart-fx-layer" style="position: fixed; inset: 0; width: 100vw; height: 100vh; overflow: hidden; pointer-events: none; z-index: 9999;"></div>
 
+<!-- ၂။ Animation ပုံစံ (CSS) -->
 <style>
-  /* ၁။ အောက်ခြေကနေ အပေါ်ကို ဖြည်းဖြည်းချင်း ပျံတက်သွားမယ့် အသည်းနှလုံး Animation */
   @keyframes riseHeartSlow {
     0% {
       transform: translateY(105vh) translateX(0px) scale(0.75) rotate(-8deg);
@@ -228,7 +228,6 @@ async function sendMsg(e){
     filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.12));
   }
 
-  /* ၂။ ထိလိုက်တဲ့နေရာကနေ ပတ်ပတ်လည်ကို ပျံခွဲထွက်သွားမယ့် အသည်း ၅ လုံး Animation */
   @keyframes burstHeartOut {
     0% {
       transform: translate(-50%, -50%) translate(0px, 0px) scale(0.5) rotate(0deg);
@@ -254,6 +253,7 @@ async function sendMsg(e){
   }
 </style>
 
+<!-- ၃။ Animation လုပ်ဆောင်ချက် (JavaScript) -->
 <script>
   (function () {
     const layer = document.getElementById("heart-fx-layer");
@@ -261,7 +261,6 @@ async function sendMsg(e){
 
     const heartColors = ["❤️", "🩷", "🧡", "💛", "💚", "🩵", "💙", "💜", "💖", "💗"];
 
-    // ၁။ အောက်ကနေ အပေါ်ကို ဖြည်းဖြည်းချင်း အသည်းနှလုံး အရောင်စုံ ပျံတက်စေရန်
     function spawnRisingHeart() {
       const heart = document.createElement("div");
       heart.className = "rising-color-heart";
@@ -275,19 +274,16 @@ async function sendMsg(e){
       setTimeout(() => heart.remove(), duration * 1000 + 200);
     }
 
-    // ဝင်လိုက်တာနဲ့ အသည်းအချို့ ချက်ချင်းစတက်အောင် အစပိုင်းမှာ အနည်းငယ် ထည့်ပေးထားမယ်
     for (let i = 0; i < 5; i++) {
       setTimeout(spawnRisingHeart, i * 450);
     }
     setInterval(spawnRisingHeart, 1100);
 
-    // ၂။ ဘယ် Screen ကိုပဲ ထိထိ (Click / Touch) အဲ့ဒီနေရာကနေ အသည်း ၅ လုံး ပတ်ပတ်လည် ပျံခွဲထွက်စေရန်
     function spawnFiveHeartsBurst(clientX, clientY) {
       const total = 5;
-      const distance = 68; // ပတ်ပတ်လည် ပျံထွက်မယ့် အကွာအဝေး (px)
+      const distance = 68;
 
       for (let i = 0; i < total; i++) {
-        // 360 ဒီဂရီကို ၅ နေရာ ညီညီမျှမျှ ခွဲထွက်စေမယ်
         const angle = (Math.PI * 2 / total) * i - Math.PI / 2;
         const dx = Math.cos(angle) * distance;
         const dy = Math.sin(angle) * distance;
@@ -308,12 +304,10 @@ async function sendMsg(e){
       }
     }
 
-    // Pointer Event နဲ့ ဖမ်းထားလို့ ဖုန်းနဲ့ ထိတာရော Mouse နဲ့ နှိပ်တာရော နှစ်မျိုးလုံး အလုပ်လုပ်ပါမယ်
     document.addEventListener("pointerdown", (e) => {
       spawnFiveHeartsBurst(e.clientX, e.clientY);
     }, { passive: true });
   })();
-</script>
 </script>
 </body>
 </html>
