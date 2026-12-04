@@ -138,7 +138,7 @@ aBtn.onclick=()=>{muted=!muted;aBtn.textContent=muted?'🔇':'🔊';if(cur)muted
 const norm=s=>{const m=['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];return s.replace(/[၀-၉]/g,d=>m.indexOf(d)).replace(/\s+/g,'').toLowerCase();};
 const show=id=>{document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');scrollTo(0,0);};
 
-function goGate(){norm(inGate.value)===norm('4012249')?(errGate.textContent='',show('s1'),playA(aLul)):errGate.textContent='စကားဝှက် မမှန်သေးဘူး သဲလေး 🥺';}
+function goGate(){norm(inGate.value)===norm('4012248')?(errGate.textContent='',show('s1'),playA(aLul)):errGate.textContent='စကားဝှက် မမှန်သေးဘူး သဲလေး 🥺';}
 function go1(){norm(in1.value)===norm('\u1019\u103c')?(err1.textContent='',show('s2'),playA(aMhy)):err1.textContent='သီချင်းနာမည်လေး ပြန်စဉ်းစားကြည့်ပါဦး သဲလေး 🎶';}
 function go2(){norm(in2.value)===norm('usa')?(err2.textContent='',show('s3'),playA(aLul)):err2.textContent='Jul 5 တုန်းက hoodie ပေါ်က စာသားလေး ပြန်ကြည့်ကြည့်ပါဦး 😘';}
 
@@ -156,6 +156,76 @@ async function sendMsg(e){
   }catch{alert('အင်တာနက် လိုင်းလေး စစ်ပြီး ပြန်ပို့ကြည့်ပါနော် 🥺');}
   finally{btnSend.disabled=false;btnSend.textContent='ကို့ဆီ ပို့မယ် 💌';}
 }
+</script>
+<!-- Website ဝင်လိုက်တာနဲ့ မထွက်မချင်း အမြဲလည်နေမယ့် Floating Animation Layer -->
+<div id="global-love-stream" style="position: fixed; inset: 0; width: 100vw; height: 100vh; overflow: hidden; pointer-events: none; z-index: 9999;">
+  <div id="global-love-percent" style="position: fixed; top: 14px; right: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.78); font-size: 13px; font-weight: bold; box-shadow: 0 2px 10px rgba(0,0,0,0.08);">
+    I love you — 9%
+  </div>
+</div>
+
+<style>
+  @keyframes globalFloatUp {
+    0% {
+      transform: translateY(105vh) scale(0.9);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.95;
+    }
+    88% {
+      opacity: 0.95;
+    }
+    100% {
+      transform: translateY(-120px) scale(1.05);
+      opacity: 0;
+    }
+  }
+
+  .global-floating-item {
+    position: fixed;
+    bottom: -40px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: globalFloatUp 5s linear forwards;
+    font-size: 14px;
+  }
+</style>
+
+<script>
+  (function () {
+    const percentEl = document.getElementById("global-love-percent");
+    const layerEl = document.getElementById("global-love-stream");
+    if (!percentEl || !layerEl) return;
+
+    let pct = 9;
+    const phrases = [
+      "I love you 🎀💗",
+      "သဲလေးကို အရမ်းချစ်တယ် ✨💞",
+      "Forever with you 🎀💖",
+      "I love you so much ✨💗"
+    ];
+    const emojis = ["🎀", "💗", "✨", "💖", "💞", "🌸"];
+
+    // ဝင်လိုက်တာနဲ့ percentage ဆက်တိုက်တက်မယ်
+    setInterval(() => {
+      pct = pct >= 100 ? 9 : pct + 1;
+      percentEl.textContent = `I love you — ${pct}%`;
+    }, 650);
+
+    // ဖဲပြား၊ အသည်းပုံ၊ sparkle emoji တွေ အပေါ်ကို ဆက်တိုက်စီးဆင်းမယ်
+    setInterval(() => {
+      const item = document.createElement("div");
+      item.className = "global-floating-item";
+      const text = phrases[Math.floor(Math.random() * phrases.length)];
+      const extraEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+      item.textContent = `${extraEmoji} ${text} ${extraEmoji}`;
+      item.style.left = `${8 + Math.random() * 72}%`;
+      layerEl.appendChild(item);
+
+      setTimeout(() => item.remove(), 5100);
+    }, 900);
+  })();
 </script>
 </body>
 </html>
