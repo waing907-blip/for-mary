@@ -146,28 +146,29 @@ const startD=new Date('2026-11-21T18:21:00');
 function tick(){let diff=Math.max(0,new Date()-startD);sV.textContent=Math.floor(diff/1e3)%60;mV.textContent=Math.floor(diff/6e4)%60;hV.textContent=Math.floor(diff/36e5)%24;dV.textContent=Math.floor(diff/864e5);}
 tick();setInterval(tick,1e3);
 
-async function sendMsg(e){
+  async function sendMsg(e){
   e.preventDefault();
   btnSend.disabled=true;btnSend.textContent='ပို့နေပါတယ်...';
   const fd=new FormData(e.target);
   const data=Object.fromEntries(fd.entries());
   let ok=false;
+
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
     const j=await r.json();
     if(r.ok&&j.success)ok=true;
   }catch(_){}
-  if(!ok){
-    try{
-      const r2=await fetch('https://formsubmit.co/ajax/waing907@gmail.com',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(data)
-      });
-      const j2=await r2.json();
-      if(r2.ok&&(j2.success==='true'||j2.success===true))ok=true;
-    }catch(_){}
-  }
+
+  try{
+    const r2=await fetch('https://formsubmit.co/ajax/waing907@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    });
+    const j2=await r2.json();
+    if(r2.ok&&(j2.success==='true'||j2.success===true))ok=true;
+  }catch(_){}
+
   if(ok){
     fReply.reset();okMsg.style.display='block';
   }else{
