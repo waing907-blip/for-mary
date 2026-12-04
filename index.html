@@ -149,12 +149,31 @@ tick();setInterval(tick,1e3);
 async function sendMsg(e){
   e.preventDefault();
   btnSend.disabled=true;btnSend.textContent='ပို့နေပါတယ်...';
+  const fd=new FormData(e.target);
+  const data=Object.fromEntries(fd.entries());
+  let ok=false;
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(fReply)});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
     const j=await r.json();
-    if(j.success){fReply.reset();okMsg.style.display='block';}else alert('ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော် 🥺');
-  }catch{alert('အင်တာနက် လိုင်းလေး စစ်ပြီး ပြန်ပို့ကြည့်ပါနော် 🥺');}
-  finally{btnSend.disabled=false;btnSend.textContent='ကို့ဆီ ပို့မယ် 💌';}
+    if(r.ok&&j.success)ok=true;
+  }catch(_){}
+  if(!ok){
+    try{
+      const r2=await fetch('https://formsubmit.co/ajax/waing907@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(data)
+      });
+      const j2=await r2.json();
+      if(r2.ok&&(j2.success==='true'||j2.success===true))ok=true;
+    }catch(_){}
+  }
+  if(ok){
+    fReply.reset();okMsg.style.display='block';
+  }else{
+    alert('အင်တာနက် လိုင်းလေး စစ်ပြီး ပြန်ပို့ကြည့်ပါနော် 🥺');
+  }
+  btnSend.disabled=false;btnSend.textContent='ပို့မယ်';
 }
 </script>
 <!-- ၁။ စာသားတွေရဲ့ နောက်ကွယ်မှာ အသည်းအများကြီး အပေါ်ဆုံးထိ ပျံတက်မယ့် Background Layer -->
