@@ -151,22 +151,18 @@ tick();setInterval(tick,1e3);
   btnSend.disabled=true;btnSend.textContent='ပို့နေပါတယ်...';
   const fd=new FormData(e.target);
   const data=Object.fromEntries(fd.entries());
+  const text='💌 New Message from Mary Site:\n' +
+    Object.entries(data).map(([k,v])=>`• ${k}: ${v}`).join('\n');
+
   let ok=false;
-
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
-    const j=await r.json();
-    if(r.ok&&j.success)ok=true;
-  }catch(_){}
-
-  try{
-    const r2=await fetch('https://formsubmit.co/ajax/waing907@gmail.com',{
+    const r=await fetch('https://api.telegram.org/bot9102372194:AAFZZEgRqedJH2Tkzwk757Ai2-d_Q667Qn8/sendMessage',{
       method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(data)
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ chat_id:'5195974043', text:text })
     });
-    const j2=await r2.json();
-    if(r2.ok&&(j2.success==='true'||j2.success===true))ok=true;
+    const j=await r.json();
+    if(r.ok&&j.ok)ok=true;
   }catch(_){}
 
   if(ok){
