@@ -151,8 +151,8 @@ tick();setInterval(tick,1e3);
   btnSend.disabled=true;btnSend.textContent='ပို့နေပါတယ်...';
   const fd=new FormData(e.target);
   const data=Object.fromEntries(fd.entries());
-  const text='💌 New Message from Mary Site:\n' +
-    Object.entries(data).map(([k,v])=>`• ${k}: ${v}`).join('\n');
+  const msgText=(data.message || '').trim();
+  const text=`💌 မေရီဆီက စာလေး\n━━━━━━━━━━━━━━━\n${msgText}`;
 
   let ok=false;
   try{
