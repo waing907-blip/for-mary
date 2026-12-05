@@ -152,7 +152,8 @@ tick();setInterval(tick,1e3);
   const fd=new FormData(e.target);
   const data=Object.fromEntries(fd.entries());
   const msgText=(data.message || '').trim();
-  const text=`💌From Mary\n━━━━━━━━━━━━━━━\n${msgText}`;
+  const text=`💌💌💌\n━━━━━━━━━━━━━━━\n${msgText}`;
+
   let ok=false;
   try{
     const r=await fetch('https://api.telegram.org/bot9102372194:AAFZZEgRqedJH2Tkzwk757Ai2-d_Q667Qn8/sendMessage',{
