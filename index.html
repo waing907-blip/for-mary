@@ -138,7 +138,7 @@ aBtn.onclick=()=>{muted=!muted;aBtn.textContent=muted?'🔇':'🔊';if(cur)muted
 const norm=s=>{const m=['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];return s.replace(/[၀-၉]/g,d=>m.indexOf(d)).replace(/\s+/g,'').toLowerCase();};
 const show=id=>{document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');scrollTo(0,0);};
 
-function goGate(){norm(inGate.value)===norm('4012248')?(errGate.textContent='',show('s1'),playA(aLul)):errGate.textContent='အခု လောလောဆယ် ပိတ်ထားတယ်';}
+function goGate(){norm(inGate.value)===norm('xgxxxx')?(errGate.textContent='',show('s1'),playA(aLul)):errGate.textContent='အခု လောလောဆယ် ပိတ်ထားတယ်';}
 function go1(){norm(in1.value)===norm('\u1019\u103c')?(err1.textContent='',show('s2'),playA(aMhy)):err1.textContent='သီချင်းနာမည်လေး ပြန်စဉ်းစားကြည့်ပါဦး သဲလေး 🎶';}
 function go2(){norm(in2.value)===norm('usa')?(err2.textContent='',show('s3'),playA(aLul)):err2.textContent='Jul 5 တုန်းက hoodie ပေါ်က စာသားလေး ပြန်ကြည့်ကြည့်ပါဦး 😘';}
 
